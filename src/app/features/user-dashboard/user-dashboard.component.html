@@ -1,0 +1,21 @@
+<section class="account-page container-fluid px-0">
+  <p class="eyebrow">PERFIL DE JUGADOR / MODO DEMO</p><h1>Tu<br /><span>espacio.</span></h1>
+  <div class="account-layout row g-5">
+    <nav class="account-nav col-12 col-md-4" role="tablist" aria-label="Secciones de la cuenta" aria-orientation="vertical">
+      <button id="tab-orders" type="button" role="tab" aria-controls="account-panel" [attr.aria-selected]="activeTab() === 'orders'" [class.active]="activeTab() === 'orders'" (click)="activeTab.set('orders')">01 / PEDIDOS <span>↗</span></button>
+      <button id="tab-wishlist" type="button" role="tab" aria-controls="account-panel" [attr.aria-selected]="activeTab() === 'wishlist'" [class.active]="activeTab() === 'wishlist'" (click)="activeTab.set('wishlist')">02 / FAVORITOS <span>↗</span></button>
+      <button id="tab-messages" type="button" role="tab" aria-controls="account-panel" [attr.aria-selected]="activeTab() === 'messages'" [class.active]="activeTab() === 'messages'" (click)="activeTab.set('messages')">03 / MENSAJES <span>↗</span></button>
+      <button id="tab-settings" type="button" role="tab" aria-controls="account-panel" [attr.aria-selected]="activeTab() === 'settings'" [class.active]="activeTab() === 'settings'" (click)="activeTab.set('settings')">04 / AJUSTES <span>↗</span></button>
+      <p>PERFIL DEMO<br />SIN INICIO DE SESIÓN</p>
+    </nav>
+    <section class="account-panel col-12 col-md-8" id="account-panel" role="tabpanel" [attr.aria-labelledby]="'tab-' + activeTab()" aria-live="polite">
+      @switch (activeTab()) {
+        @case ('orders') { <p class="panel-kicker">TU HISTORIAL / 00</p><h2>Aún no hay pedidos.</h2><p>Este perfil demo no está conectado a una cuenta ni a un servicio de pedidos.</p> }
+        @case ('wishlist') { <p class="panel-kicker">GUARDADOS / 00</p><h2>Tu lista está vacía.</h2><p>Los favoritos estarán disponibles al conectar las cuentas de cliente.</p> }
+        @case ('messages') { <p class="panel-kicker">MENSAJES DIRECTOS / 00</p><h2>No tienes mensajes nuevos.</h2><p>Este perfil demo no tiene conversaciones de soporte.</p> }
+        @case ('settings') { <p class="panel-kicker">DATOS DE LA CUENTA</p><h2>Jugador invitado.</h2><p>El inicio de sesión y la edición del perfil no están conectados. No se guardan datos personales.</p> }
+      }
+      <span class="panel-stamp">TESLA<br />PLAYER<br />FILE</span>
+    </section>
+  </div>
+</section>

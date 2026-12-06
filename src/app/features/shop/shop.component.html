@@ -1,0 +1,72 @@
+<main class="shop-page page-shell">
+  <header class="shop-heading">
+    <div>
+      <p class="eyebrow">TESLAELECTRONICS / CATÁLOGO DE PEDALES</p>
+      <h1>ENCUENTRA TU <span>SONIDO.</span></h1>
+    </div>
+    <p class="shop-count">{{ pedals().length }} PEDALES</p>
+  </header>
+
+  <div class="shop-layout">
+    <aside class="filter-sidebar" aria-label="Filtros de productos">
+      <div class="filter-title"><h2>FILTROS</h2><button type="button" (click)="clearFilters()">RESTABLECER</button></div>
+      <label class="search-control">
+        <span>BUSCAR PEDALES</span>
+        <input type="search" placeholder="Nombre, marca..." [ngModel]="filters().query" (ngModelChange)="updateFilter('query', $event)" />
+      </label>
+
+      <fieldset class="filter-group">
+        <legend>TIPO DE EFECTO</legend>
+        @for (effect of effects; track effect.value) {
+          <button type="button" class="filter-choice" [class.is-active]="filters().effect === effect.value" [attr.aria-pressed]="filters().effect === effect.value" (click)="updateFilter('effect', effect.value)">{{ effect.label }}</button>
+        }
+      </fieldset>
+
+      <fieldset class="filter-group">
+        <legend>INSTRUMENTOS</legend>
+        @for (instrument of instruments; track instrument.value) {
+          <button type="button" class="filter-choice" [class.is-active]="filters().instrument === instrument.value" [attr.aria-pressed]="filters().instrument === instrument.value" (click)="updateFilter('instrument', instrument.value)">{{ instrument.label }}</button>
+        }
+      </fieldset>
+
+      <fieldset class="filter-group">
+        <legend>ALIMENTACIÓN</legend>
+        @for (voltage of voltages; track voltage.value) {
+          <button type="button" class="filter-choice" [class.is-active]="filters().voltage === voltage.value" [attr.aria-pressed]="filters().voltage === voltage.value" (click)="updateFilter('voltage', voltage.value)">{{ voltage.label }}</button>
+        }
+      </fieldset>
+
+      <fieldset class="filter-group">
+        <legend>CIRCUITO</legend>
+        @for (bypass of bypassTypes; track bypass.value) {
+          <button type="button" class="filter-choice" [class.is-active]="filters().bypass === bypass.value" [attr.aria-pressed]="filters().bypass === bypass.value" (click)="updateFilter('bypass', bypass.value)">{{ bypass.label }}</button>
+        }
+      </fieldset>
+    </aside>
+
+    <section class="shop-results" aria-label="Resultados de pedales">
+      <div class="results-toolbar"><p>{{ pedals().length }} PEDALES DISPONIBLES</p><span></span></div>
+      @if (notice()) {
+        <p class="shop-notice" role="status">{{ notice() }}</p>
+      }
+
+      @if (state() === 'loading') {
+        <p class="shop-state" role="status">CARGANDO PEDALES...</p>
+      } @else if (state() === 'error') {
+        <p class="shop-state" role="alert">NO SE PUDO CARGAR EL CATÁLOGO.</p>
+      } @else if (pedals().length === 0) {
+        <div class="shop-state">
+          <h2>SIN RESULTADOS.</h2>
+          <p>Prueba con otros filtros.</p>
+          <button class="clear-filters" type="button" (click)="clearFilters()">BORRAR FILTROS</button>
+        </div>
+      } @else {
+        <div class="shop-grid">
+          @for (pedal of pedals(); track pedal.id) {
+            <app-pedal-card [pedal]="pedal" (added)="announceAdded($event)" />
+          }
+        </div>
+      }
+    </section>
+  </div>
+</main>

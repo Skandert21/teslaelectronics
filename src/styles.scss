@@ -1,1 +1,103 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+	--primary-red: #000000;
+	--accent-yellow: #eff107;
+	--dark-border: #000000;
+	--brutalist-shadow: 5px 5px 0 #000000;
+	--brutalist-shadow-hover: 8px 8px 0 #000000;
+	--paper: #ffffff;
+	--bone: #f4f4f0;
+	--ink: #121212;
+	--on-red: #ffffff;
+	--surface-alt: #e8e6dc;
+	--line: #c6c4ba;
+	--muted: #77766d;
+	--muted-strong: #66655d;
+	--red: #000000;
+	--acid: #eff107;
+	--font-display: 'Space Grotesk', Impact, sans-serif;
+	--font-mono: 'DM Mono', 'Courier New', monospace;
+	color-scheme: light;
+	font-family: 'Space Grotesk', sans-serif;
+	background: var(--bone);
+	color: var(--ink);
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+app-root { display: block; min-height: 100vh; background: var(--bone); color: var(--ink); transition: background-color 160ms ease, color 160ms ease; }
+
+.theme-dark {
+	color-scheme: dark;
+	--paper: #20201e;
+	--bone: #141414;
+	--ink: #f4f4f0;
+	--on-red: #121212;
+	--primary-red: #ffffff;
+	--red: #ffffff;
+	--dark-border: #f4f4f0;
+	--surface-alt: #252523;
+	--line: #555550;
+	--muted: #b7b6ae;
+	--muted-strong: #d0cfc7;
+	--brutalist-shadow: 5px 5px 0 #f4f4f0;
+	--brutalist-shadow-hover: 8px 8px 0 #f4f4f0;
+	min-height: 100vh;
+	background: var(--bone);
+	color: var(--ink);
+}
+
+.theme-dark .announcement-bar { color: var(--acid); background: #080808; }
+.theme-dark .site-header { background: #080808; }
+.theme-dark .site-footer { color: #ffffff; background: #080808; }
+.theme-dark .footer-main p { color: var(--acid); }
+.theme-dark .footer-bottom { border-color: var(--line); color: var(--muted); }
+.theme-dark .featured-art,
+.theme-dark .product-art-link,
+.theme-dark .cart-art,
+.theme-dark .sound-section,
+.theme-dark .account-panel,
+.theme-dark .order-summary { background: var(--surface-alt); }
+.theme-dark input,
+.theme-dark textarea,
+.theme-dark select { border-color: var(--ink); color: var(--ink); background-color: var(--paper); }
+.theme-dark .detail-add:hover,
+.theme-dark .quick-add:hover { color: #ffffff; border-color: #080808; background: #080808; }
+.theme-dark .eyebrow,
+.theme-dark .featured-category,
+.theme-dark .featured-maker,
+.theme-dark .product-meta,
+.theme-dark .product-maker,
+.theme-dark .shop-count,
+.theme-dark .results-toolbar span,
+.theme-dark .detail-maker,
+.theme-dark .detail-price-row span,
+.theme-dark .shipping-note,
+.theme-dark .spec-row span,
+.theme-dark .cart-heading a,
+.theme-dark .empty-bag p,
+.theme-dark .cart-product > span,
+.theme-dark .cart-product p,
+.theme-dark .cart-quantity label,
+.theme-dark .cart-price button,
+.theme-dark .tax-note,
+.theme-dark .account-nav > p,
+.theme-dark .account-panel > p,
+.theme-dark .drawer-item > div:first-child > span,
+.theme-dark .drawer-item small,
+.theme-dark .drawer-order-note { color: var(--muted); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; background: var(--bone); color: var(--ink); }
+button, input, select { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+::selection { color: var(--ink); background: var(--acid); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,26 @@
+:host { display: block; width: 100%; }
+.pedal-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; object-position: center; }
+.pedal-art {
+  position: relative;
+  width: min(72%, 238px);
+  aspect-ratio: 0.74;
+  margin: 0 auto;
+  overflow: hidden;
+  color: #fff;
+  background: var(--pedal-color, #121212);
+  border: 3px solid #111;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 6px rgb(255 255 255 / 13%), 8px 8px 0 #111;
+  transform: rotate(-5deg);
+  transition: transform 180ms ease;
+}
+:host-context(.pedal-artwork--large) .pedal-art { width: min(68%, 330px); }
+.pedal-code, .pedal-brand { position: absolute; z-index: 1; font-family: var(--font-mono); font-size: 9px; font-weight: 800; text-transform: uppercase; }
+.pedal-code { top: 10%; left: 10%; }
+.pedal-brand { right: 10%; bottom: 11%; writing-mode: vertical-rl; }
+.pedal-controls { display: flex; justify-content: center; gap: 9%; position: absolute; top: 28%; left: 0; width: 100%; }
+.pedal-controls i { width: 22%; aspect-ratio: 1; border: 2px solid #111; border-radius: 50%; background: linear-gradient(135deg, #f8f2d8 0 38%, #1a1a1a 39% 48%, #c9c1ae 49%); box-shadow: 2px 3px 0 #111; }
+.pedal-led { position: absolute; top: 54%; left: calc(50% - 5px); width: 10px; height: 10px; border: 2px solid #111; border-radius: 50%; background: #eff107; box-shadow: 0 0 12px #eff107; }
+.pedal-switch { position: absolute; top: 66%; left: calc(50% - 23px); width: 46px; aspect-ratio: 1; border: 3px solid #111; border-radius: 50%; background: linear-gradient(145deg, #f9f8ed, #77766f); box-shadow: 3px 4px 0 #111; }
+.pedal-edge { position: absolute; right: 4%; top: 25%; width: 4px; height: 48%; background: rgb(0 0 0 / 15%); }
+@media (prefers-reduced-motion: reduce) { .pedal-art { transition: none; } }

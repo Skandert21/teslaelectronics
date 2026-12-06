@@ -1,0 +1,11 @@
+<article class="product-card">
+  <a class="product-art-link" [routerLink]="['/pedal', pedal().slug]" [attr.aria-label]="'Ver ' + pedal().name">
+    <div class="product-art-wrap"><app-pedal-artwork [pedal]="pedal()" /></div>
+  </a>
+  <div class="product-info">
+    <div class="product-meta"><span class="effect-tag">{{ effectLabel(pedal().effect) }}</span></div>
+    <a class="product-title" [routerLink]="['/pedal', pedal().slug]">{{ pedal().name }}</a>
+    <p class="product-maker">{{ pedal().maker }} · {{ instrumentLabels(pedal().instruments) }}</p>
+    <div class="product-buy"><strong>{{ pedal().price | currency:'USD':'symbol':'1.0-0' }}</strong><button class="add-button" type="button" (click)="addToCart()" aria-label="Añadir {{ pedal().name }} a la bolsa">AÑADIR <span aria-hidden="true">+</span></button></div>
+  </div>
+</article>

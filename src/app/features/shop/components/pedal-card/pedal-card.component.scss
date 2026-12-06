@@ -1,0 +1,22 @@
+:host { display: block; min-width: 0; }
+.product-card { height: 100%; display: flex; flex-direction: column; padding: 0 11px 12px; border: 3px solid var(--ink); background: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
+.product-art-link { min-height: 275px; display: grid; place-items: center; overflow: hidden; margin: 0 -11px; border-bottom: 3px solid var(--ink); background: #e8e6dc; }
+.product-art-wrap { width: min(100%, 250px); }
+.product-art-link:hover app-pedal-artwork { transform: translateY(-4px); }
+.product-info { display: flex; flex: 1; flex-direction: column; padding: 15px 0 10px; }
+.product-meta { display: flex; justify-content: space-between; gap: 10px; color: #66655d; font: 700 8px var(--font-mono); text-transform: uppercase; }
+.effect-tag { padding: 4px 6px; color: var(--ink); background: var(--acid); }
+.product-title { width: fit-content; margin-top: 8px; font: 800 22px/.95 var(--font-display); text-decoration: none; text-transform: uppercase; }
+.product-maker { margin: 5px 0 17px; color: #77766d; font: 700 8px var(--font-mono); text-transform: uppercase; }
+.product-buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+.product-buy strong { color: var(--red); font: 800 17px var(--font-mono); }
+.add-button { min-width: 74px; min-height: 37px; display: inline-flex; align-items: center; justify-content: space-between; gap: 15px; padding: 0 9px; border: 3px solid var(--ink); background: var(--acid); box-shadow: 3px 3px 0 var(--ink); font: 800 8px var(--font-mono); cursor: pointer; }
+.add-button:hover { color: white; background: var(--ink); }
+.add-button span { font-size: 15px; }
+:host-context(.theme-dark) .product-art-link { background: var(--surface-alt); }
+:host-context(.theme-dark) .product-meta,
+:host-context(.theme-dark) .product-maker { color: var(--muted); }
+:host-context(.theme-dark) .effect-tag,
+:host-context(.theme-dark) .add-button { color: #121212; border-color: #121212; }
+:host-context(.theme-dark) .add-button:hover { color: #ffffff; border-color: #080808; background: #080808; }
+@media (max-width: 560px) { .product-art-link { min-height: 300px; } }

@@ -1,0 +1,37 @@
+<section class="home-hero noise-surface container-fluid px-0" (pointerenter)="pauseHeroForPointer()" (pointerleave)="resumeHeroForPointer()" (focusin)="pauseHeroForFocus()" (focusout)="resumeHeroAfterFocus($event)">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="live-dot"></span> DISEÑAMOS Y FABRICAMOS EFECTOS BOUTIQUE PARA MÚSICOS DESDE 2015.</p>
+    <h1>Sonido<br />con <span class="highlight-word">carácter.</span></h1>
+    <p class="hero-description">{{ heroPedal().description }}</p>
+    <a class="hero-cta" routerLink="/shop">EXPLORAR CATÁLOGO <span aria-hidden="true">↗</span></a>
+    <div class="hero-footnote">
+      <span>{{ heroPedal().voltage.join('V / ') }}V DC</span>
+      <span>{{ heroInstrumentLabel() }}</span>
+    </div>
+  </div>
+  <div class="hero-product" [attr.aria-label]="'Pedal destacado: ' + heroPedal().name">
+    <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    <div class="hero-product-code">{{ heroPedal().maker }} / {{ heroPedal().name }}</div>
+    @for (pedal of [heroPedal()]; track pedal.id) {
+      <div class="hero-art"><app-pedal-artwork [pedal]="pedal" /></div>
+    }
+    <span class="hero-index" aria-live="polite">{{ heroCounter() }}</span>
+    <a class="hero-sticker" [routerLink]="['/pedal', heroPedal().slug]" [attr.aria-label]="'Ver ' + heroPedal().name">
+      SUBE EL<br />VOLUMEN<span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<section class="featured-section" id="story">
+  <div class="section-heading"><div><p class="eyebrow">SELECCIÓN TESLA ELECTRONICS</p><h2>Encuentra tu próximo <span>sonido.</span></h2></div><a class="text-link" routerLink="/shop">EXPLORAR EL CATÁLOGO <span aria-hidden="true">↗</span></a></div>
+  <div class="featured-grid row row-cols-1 row-cols-md-3 g-4">
+    @for (pedal of featured; track pedal.id) {
+      <article class="featured-product col">
+        <a [routerLink]="['/pedal', pedal.slug]" class="featured-art"><app-pedal-artwork [pedal]="pedal" /></a>
+        <div class="featured-info"><div><span class="featured-category">{{ pedal.effect }}</span><h3>{{ pedal.name }}</h3><span class="featured-maker">{{ pedal.maker }}</span></div><strong>{{ pedal.price | currency:'USD':'symbol':'1.0-0' }}</strong></div>
+        <button class="quick-add" type="button" (click)="addFeatured(pedal)" [attr.aria-label]="'Añadir ' + pedal.name + ' al carrito'" title="Añadir al carrito"><span aria-hidden="true">+</span></button>
+      </article>
+    }
+  </div>
+</section>
+

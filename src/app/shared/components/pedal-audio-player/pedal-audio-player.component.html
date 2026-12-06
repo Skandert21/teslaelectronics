@@ -1,0 +1,23 @@
+<div class="audio-player">
+  <div class="player-topline"><span>MUESTRA DE AUDIO</span><span class="player-led" [class.is-playing]="isPlaying()" aria-hidden="true"></span></div>
+  <label for="pedal-sample-select">MUESTRA</label>
+  <select id="pedal-sample-select" [ngModel]="selectedIndex()" (ngModelChange)="selectSample(+$event)" [disabled]="samples().length === 0">
+    @if (samples().length === 0) {
+      <option value="" selected>LIMPIO / SATURADO · ARCHIVOS NO CONECTADOS</option>
+    } @else {
+      @for (sample of samples(); track sample.src; let index = $index) {
+        <option [ngValue]="index">{{ sample.label }}</option>
+      }
+    }
+  </select>
+
+  <audio #audioElement preload="metadata" [src]="selectedSample()?.src ?? null" (timeupdate)="updateProgress()" (loadedmetadata)="updateProgress()" (play)="isPlaying.set(true)" (pause)="isPlaying.set(false)" (ended)="isPlaying.set(false)"></audio>
+  <div class="player-controls">
+    <button class="play-button" type="button" (click)="togglePlayback()" [disabled]="!canPlay()" [attr.aria-label]="isPlaying() ? 'Pausar muestra' : 'Reproducir muestra'">{{ isPlaying() ? 'Ⅱ' : '▶' }}</button>
+    <input class="audio-progress" type="range" min="0" [max]="duration() || 1" [value]="currentTime()" (input)="seek(+$any($event.target).value)" [disabled]="!canPlay()" aria-label="Progreso del audio" />
+    <span class="time-readout">{{ formatTime(currentTime()) }} / {{ formatTime(duration()) }}</span>
+  </div>
+  @if (!canPlay()) {
+    <p class="audio-status" role="status">ESTE PEDAL DEMO NO TIENE ARCHIVOS DE AUDIO CONFIGURADOS.</p>
+  }
+</div>

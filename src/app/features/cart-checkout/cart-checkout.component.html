@@ -1,0 +1,51 @@
+<section class="cart-page container-fluid px-0">
+  <p class="eyebrow">TU CADENA DE SEÑAL / BOLSA {{ cart.itemCount().toString().padStart(2, '0') }}</p>
+  <div class="cart-heading"><h1>Tu bolsa<span>.</span></h1><a routerLink="/shop">SEGUIR COMPRANDO ↗</a></div>
+  @if (cart.lines().length === 0) {
+    <div class="empty-bag"><span class="empty-mark"></span><h2>Tu cadena aún está vacía.</h2><p>Encuentra un sonido que sea tuyo.</p><a class="cart-primary" routerLink="/shop">VER PEDALES ↗</a></div>
+  } @else {
+    <div class="cart-layout row g-5">
+      <div class="cart-lines col-12 col-lg-8">
+        @for (line of cart.lines(); track line.pedal.id) {
+          <article class="cart-line row g-3 align-items-center">
+            <div class="cart-art col-4 col-sm-3"><app-pedal-artwork [pedal]="line.pedal" /></div>
+            <div class="cart-product col-8 col-sm-5"><span>{{ line.pedal.maker }} / {{ line.pedal.effect }}</span><h2>{{ line.pedal.name }}</h2><p>{{ line.pedal.voltage.join('V / ') }}V · {{ line.pedal.bypass }}</p></div>
+            <div class="cart-quantity col-7 col-sm-2"><label [attr.for]="'quantity-' + line.pedal.id">CANT.</label><input [id]="'quantity-' + line.pedal.id" type="number" min="1" [value]="line.quantity" (change)="cart.setQuantity(line.pedal.id, +$any($event.target).value)" /></div>
+            <div class="cart-price col-5 col-sm-2"><strong>{{ line.pedal.price * line.quantity | currency:'USD':'symbol':'1.0-0' }}</strong><button type="button" (click)="cart.remove(line.pedal.id)" [attr.aria-label]="'Quitar ' + line.pedal.name">QUITAR ×</button></div>
+          </article>
+        }
+      </div>
+      <aside class="order-summary col-12 col-lg-4">
+        <p class="eyebrow">RESUMEN</p>
+        <div class="summary-total"><span>TOTAL DEL PEDIDO</span><strong>{{ cart.total() | currency:'USD' }}</strong></div>
+
+        <div class="checkout-contact">
+          <h2>DATOS PARA EL PEDIDO</h2>
+          <div class="checkout-field">
+            <label for="customer-name">TU NOMBRE <span aria-hidden="true">*</span></label>
+            <input id="customer-name" type="text" autocomplete="name" maxlength="100" placeholder="Nombre y apellido" [ngModel]="customerName()" (ngModelChange)="customerName.set($event)" required />
+          </div>
+          <div class="checkout-field">
+            <label for="order-notes">INFORMACIÓN IMPORTANTE <span>(OPCIONAL)</span></label>
+            <textarea id="order-notes" rows="3" maxlength="700" placeholder="Detalles útiles para coordinar tu pedido" [ngModel]="orderNotes()" (ngModelChange)="orderNotes.set($event)"></textarea>
+          </div>
+        </div>
+
+        @if (whatsappUrl(); as url) {
+          <a class="cart-primary checkout-button whatsapp-checkout" [href]="url" target="_blank" rel="noopener noreferrer">
+            <span>ENVIAR PEDIDO POR WHATSAPP</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.4A8.4 8.4 0 1 1 20 11.5Z" /><path d="M8.2 8.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.5 2.1 1.9.2.1.4 0 .6-.2l.7-.8c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-2 .5-1.1-.3-2.4-.9-3.8-2.2-1.2-1.1-2-2.5-2.2-3.5-.2-.8.1-1.4.5-1.8Z" /></svg>
+          </a>
+        } @else {
+          <button class="cart-primary checkout-button" type="button" disabled>
+            {{ whatsappPhone ? 'ESCRIBE TU NOMBRE PARA CONTINUAR' : 'WHATSAPP DE LA TIENDA PENDIENTE' }}
+          </button>
+          @if (!whatsappPhone) {
+            <p class="whatsapp-config-note">Configura el número comercial en <code>store-contact.ts</code> (con código de país y solo dígitos) para activar el envío.</p>
+          }
+        }
+        <button class="clear-cart" type="button" (click)="cart.clear()">VACIAR LA BOLSA</button>
+      </aside>
+    </div>
+  }
+</section>

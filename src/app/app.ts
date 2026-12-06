@@ -1,12 +1,48 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
+import { afterNextRender, Component, HostBinding, HostListener, inject, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { CartService } from './core/services/cart.service';
+import { STORE_CONTACTS } from './core/data/store-contact';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [CurrencyPipe, NgTemplateOutlet, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('neo-shop');
+  protected readonly cart = inject(CartService);
+  readonly contacts = STORE_CONTACTS;
+  readonly cartDrawerOpen = signal(false);
+  readonly darkMode = signal(false);
+
+  @HostBinding('class.theme-dark')
+  get darkThemeClass(): boolean {
+    return this.darkMode();
+  }
+
+  constructor() {
+    afterNextRender(() => {
+      this.darkMode.set(localStorage.getItem('neo-shop-theme') === 'dark');
+    });
+  }
+
+  toggleTheme(): void {
+    const nextTheme = !this.darkMode();
+    this.darkMode.set(nextTheme);
+    localStorage.setItem('neo-shop-theme', nextTheme ? 'dark' : 'light');
+  }
+
+  toggleCartDrawer(): void {
+    this.cartDrawerOpen.update((isOpen) => !isOpen);
+  }
+
+  closeOverlays(): void {
+    this.cartDrawerOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  closeOverlaysOnEscape(): void {
+    this.closeOverlays();
+  }
 }

@@ -1,0 +1,37 @@
+@if (state() === 'loading') {
+  <div class="detail-state" role="status">CARGANDO FICHA DEL PEDAL…</div>
+} @else if (state() === 'error') {
+  <section class="detail-state"><h1>SIN SEÑAL.</h1><p>No encontramos ese pedal.</p><a routerLink="/shop">VOLVER A LA TIENDA ↗</a></section>
+} @else if (pedal(); as item) {
+  <article class="detail-page container-fluid px-0">
+    <a class="back-link" routerLink="/shop">← VOLVER A LA TIENDA / {{ item.effect }}</a>
+    <section class="detail-hero row g-0">
+      <div class="detail-visual col-12 col-lg-6 noise-surface"><span class="visual-index">TESLAELECTRONICS / {{ item.label }}</span><div class="detail-art"><app-pedal-artwork [pedal]="item" /></div><span class="visual-caption">01 — FRONT / POWDER-COATED STEEL</span></div>
+      <div class="detail-copy col-12 col-lg-6">
+        <p class="detail-maker">{{ item.maker }} / {{ item.effect }}</p>
+        <h1>{{ item.name }}</h1>
+        <p class="detail-description">{{ item.description }}</p>
+        <div class="detail-price-row"><strong>{{ item.price | currency:'USD':'symbol':'1.0-0' }}</strong><span>PRECIO DEMO · USD</span></div>
+        <button class="detail-add" type="button" (click)="addToCart()">{{ added() ? 'AÑADIDO A LA BOLSA' : 'AÑADIR A LA BOLSA' }} <span aria-hidden="true">{{ added() ? '✓' : '↗' }}</span></button>
+        <p class="shipping-note">TIRADA CORTA, GRAN SONIDO. DEMO · SIN COBROS.</p>
+        <div class="detail-tags"><span>{{ item.voltage.join(' / ') }}V DC</span><span>{{ item.bypass }}</span><span>{{ item.currentDrawMa }} mA</span></div>
+      </div>
+    </section>
+
+    <section class="specs-section">
+      <div><p class="eyebrow">DATOS TÉCNICOS</p><h2>Caja pequeña.<br /><span>Gran rango.</span></h2></div>
+      <details class="spec-accordion" open>
+        <summary>ESPECIFICACIONES TÉCNICAS <span aria-hidden="true">＋</span></summary>
+        <div class="spec-list">
+          <div class="spec-row"><span>ALIMENTACIÓN / POLARIDAD</span><strong>{{ item.voltage.join('V / ') }}V DC · {{ item.polarity ?? 'POLARIDAD NO ESPECIFICADA' }}</strong></div>
+          <div class="spec-row"><span>CONSUMO</span><strong>{{ item.currentDrawMa }} mA</strong></div>
+          <div class="spec-row"><span>CIRCUITO</span><strong>{{ item.bypass }}</strong></div>
+          <div class="spec-row"><span>DIMENSIONES DEL GABINETE</span><strong>{{ item.dimensions }}</strong></div>
+          <div class="spec-row"><span>INSTRUMENTOS</span><strong>{{ item.instruments.join(' / ') }}</strong></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="sound-section"><div><p class="eyebrow">ESCUCHA EL SONIDO</p><h2>Mismo ampli.<br /><span>Otra historia.</span></h2><p>Elige una muestra para escuchar el pedal en una cadena de señal real.</p></div><app-pedal-audio-player [samples]="item.audioSamples ?? []" /></section>
+  </article>
+}
