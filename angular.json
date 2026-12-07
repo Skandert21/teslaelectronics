@@ -32,6 +32,11 @@
                 "glob": "*.jpg",
                 "input": "src/img/catalog",
                 "output": "img/catalog"
+              },
+              {
+                "glob": "*.png",
+                "input": "src/img/catalog",
+                "output": "img/catalog"
               }
             ],
             "styles": [

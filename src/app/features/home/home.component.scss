@@ -1,18 +1,19 @@
 :host { display: block; }
 .home-hero { position: relative; width: 100vw; height: 570px; min-height: 570px; display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: minmax(0, 1fr); overflow: hidden; margin-left: calc(50% - 50vw); color: var(--on-red); background: var(--red); }
-.home-hero::after { position: absolute; inset: 0; z-index: 2; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='hero-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23hero-grain)' opacity='.22'/%3E%3C/svg%3E"); opacity: .14; pointer-events: none; content: ''; }
-.hero-copy { position: relative; z-index: 3; min-width: 0; min-height: 0; height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; overflow: hidden; padding: 52px 0 38px 9vw; }
+.hero-copy { position: relative; z-index: 3; min-width: 0; min-height: 0; height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; overflow: hidden; padding: 52px 0 38px 9vw; background: var(--red); }
+.hero-copy::before { position: absolute; inset: 0; z-index: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain-overlay'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.35' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain-overlay)'/%3E%3C/svg%3E"); background-size: 220px 220px; content: ''; opacity: .4; mix-blend-mode: overlay; pointer-events: none; }
+.hero-copy > * { position: relative; z-index: 1; }
 .eyebrow { max-width: 100%; margin: 0 0 18px; font: 700 10px/1.5 var(--font-mono); }
 .live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--acid); }
 .hero-copy h1 { margin: 0; font: 800 clamp(66px, 9vw, 124px)/.8 var(--font-display); letter-spacing: 0; text-transform: uppercase; }
 .highlight-word { display: inline-block; padding: 0 .08em .06em; color: #ffffff; background: var(--acid); transform: rotate(-1deg); }
 .hero-description { max-width: 325px; min-height: 3em; display: -webkit-box; overflow: hidden; margin: 19px 0 20px; font-size: 15px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.hero-cta { min-height: 49px; display: inline-flex; align-items: center; gap: 35px; padding: 0 15px; border: 3px solid var(--ink); color: var(--ink); background: var(--acid); box-shadow: var(--brutalist-shadow); font: 800 10px var(--font-mono); text-decoration: none; transition: transform 140ms ease, box-shadow 140ms ease; }
-.hero-cta:hover { transform: translate(-2px, -2px); box-shadow: var(--brutalist-shadow-hover); }
+.hero-cta { min-height: 49px; display: inline-flex; align-items: center; gap: 35px; padding: 0 15px; border: 3px solid var(--ink); color: var(--ink); background: var(--acid); box-shadow: 5px 5px 0 #ffffff; font: 800 10px var(--font-mono); text-decoration: none; transition: transform 140ms ease, box-shadow 140ms ease; }
+.hero-cta:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #ffffff; }
 .hero-cta span, .text-link span { font-size: 16px; }
 .hero-footnote { width: min(100%, 370px); display: flex; justify-content: space-between; gap: 15px; margin-top: auto; padding-top: 11px; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); font: 700 9px var(--font-mono); }
 .hero-product { position: relative; z-index: 1; min-width: 0; height: 100%; min-height: 0; display: grid; place-items: center; overflow: hidden; color: #121212; background: var(--acid); }
-.hero-orbit { position: absolute; width: 360px; aspect-ratio: 1; border: 1px solid rgb(0 0 0 / 35%); border-radius: 50%; }
+.hero-orbit { position: absolute; z-index: 1; width: 360px; aspect-ratio: 1; border: 1px solid rgb(0 0 0 / 35%); border-radius: 50%; }
 .orbit-two { width: 490px; }
 .hero-product-code, .hero-index { position: absolute; z-index: 1; font: 800 9px var(--font-mono); }
 .hero-product-code { top: 24px; left: 25px; max-width: calc(100% - 130px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

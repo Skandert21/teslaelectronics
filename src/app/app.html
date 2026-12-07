@@ -76,7 +76,7 @@
 @if (cartDrawerOpen()) {
   <div class="drawer-backdrop" (click)="closeOverlays()">
     <section class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" (click)="$event.stopPropagation()">
-      <div class="drawer-heading"><div><p class="eyebrow">TU CADENA DE SEÑAL</p><h2 id="drawer-title">TU BOLSA <span>({{ cart.itemCount() }})</span></h2></div><button type="button" (click)="closeOverlays()" aria-label="Cerrar bolsa">×</button></div>
+      <div class="drawer-heading"><div><p class="eyebrow">DETALLE DE TU BOLSA</p><h2 id="drawer-title">TU BOLSA <span>({{ cart.itemCount() }})</span></h2></div><button type="button" (click)="closeOverlays()" aria-label="Cerrar bolsa">×</button></div>
       @if (cart.lines().length === 0) {
         <div class="drawer-empty"><p>TU CADENA AÚN ESTÁ VACÍA.</p><a routerLink="/shop" (click)="closeOverlays()">ENCUENTRA TU SONIDO ↗</a></div>
       } @else {

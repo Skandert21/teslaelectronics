@@ -13,7 +13,7 @@ export const DEMO_PEDALS: Pedal[] = [
     effect: 'Modulation', instruments: ['Guitar', 'Bass'], voltage: [9], bypass: 'Buffered',
     currentDrawMa: 82, dimensions: '66 × 120 × 53 mm', price: 189,
     color: '#1859a8', label: 'OCEAN / 02', description: 'Chorus con controles de profundidad y velocidad.',
-    imageUrl: '/img/catalog/2.jpg'
+    imageUrl: '/img/catalog/2.png'
   },
   {
     id: 'p-003', slug: 'clown-muffin', name: 'Clown Muffin', maker: 'TeslaElectronics',
