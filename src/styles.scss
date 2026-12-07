@@ -53,12 +53,12 @@ app-root { display: block; min-height: 100vh; background: var(--bone); color: va
 .theme-dark .site-footer { color: #ffffff; background: #080808; }
 .theme-dark .footer-main p { color: var(--acid); }
 .theme-dark .footer-bottom { border-color: var(--line); color: var(--muted); }
-.theme-dark .featured-art,
 .theme-dark .product-art-link,
 .theme-dark .cart-art,
 .theme-dark .sound-section,
 .theme-dark .account-panel,
 .theme-dark .order-summary { background: var(--surface-alt); }
+.theme-dark .featured-art { background: #e8e6dc; }
 .theme-dark input,
 .theme-dark textarea,
 .theme-dark select { border-color: var(--ink); color: var(--ink); background-color: var(--paper); }

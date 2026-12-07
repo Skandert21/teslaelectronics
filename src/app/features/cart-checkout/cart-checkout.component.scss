@@ -16,7 +16,7 @@
 .whatsapp-checkout svg { width: 21px; height: 21px; flex: 0 0 auto; }
 .whatsapp-config-note { margin: -5px 0 14px; color: #77766d; font-size: 10px; line-height: 1.5; }
 .whatsapp-config-note code { color: var(--ink); font-family: var(--font-mono); font-weight: 700; }
-:host-context(.theme-dark) .cart-art,
+:host-context(.theme-dark) .cart-art { background: #ffffff; box-shadow: none; }
 :host-context(.theme-dark) .order-summary { background: var(--surface-alt); }
 :host-context(.theme-dark) .cart-quantity input { color: #121212; border-color: #121212; background: #ffffff; }
 :host-context(.theme-dark) .cart-primary { color: #121212; border-color: #121212; box-shadow: 4px 4px 0 #121212; }

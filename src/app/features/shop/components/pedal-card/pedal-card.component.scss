@@ -16,7 +16,7 @@
 :host-context(.theme-dark) .product-art-link { background: var(--surface-alt); }
 :host-context(.theme-dark) .product-meta,
 :host-context(.theme-dark) .product-maker { color: var(--muted); }
-:host-context(.theme-dark) .product-card { color: #121212; border-color: #121212; background: #ffffff; box-shadow: 4px 4px 0 #121212; }
+:host-context(.theme-dark) .product-card { color: #121212; border-color: #121212; background: #ffffff; box-shadow: 4px 4px 0 #f4f4f0; }
 :host-context(.theme-dark) .product-card .product-art-link { background: #e8e6dc; }
 :host-context(.theme-dark) .product-card .product-meta,
 :host-context(.theme-dark) .product-card .product-maker { color: #5f5f5f; }
